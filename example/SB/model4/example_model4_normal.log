@@ -1,0 +1,88 @@
+>>> Read parameter file: /home/krypton/projects/TT-dyn/Code/0.2.0/example/SB/model4/example_model4_normal.json
+
+==================================================
+(1 ) Version    : TT-TFD for MSH
+(2 ) description: Spin-boson model #4, file created on 2024/05/11
+(3 ) jobname    : example_model4_normal
+(4 ) nstates    : 2
+(5 ) qmodes     : 60
+(6 ) beta       : 5.0
+(7 ) ini_state  : [[1, 0], [0, 0]]
+(8 ) occ        : 10
+(9 ) nsc        : 20
+(10) tau        : 0.00075
+(11) mrk        : 10
+(12) mode       : normal
+(13) eelec      : [[1, 1], [1, -1]]
+(14) bath       : Ohmic_GQME
+(15) eta        : 0.4
+(16) omega_c    : 2.0
+(17) omega_max  : 10.0
+==================================================
+
+>>> Initial states are noramlized to [1.+0.j 0.+0.j]
+>>> Preparing Hamiltonian
+>>> Use TT-KSL, mem. approx. 2.57492 GB
+>>> Start Normal Propagation
+>>> time: 0.00000/0.01500, runtime:       0.01 seconds
+>>> time: 0.00075/0.01500, runtime:       1.47 seconds
+>>> time: 0.00150/0.01500, runtime:       3.10 seconds
+>>> time: 0.00225/0.01500, runtime:       4.38 seconds
+>>> time: 0.00300/0.01500, runtime:       5.76 seconds
+>>> time: 0.00375/0.01500, runtime:       6.92 seconds
+>>> time: 0.00450/0.01500, runtime:       7.99 seconds
+>>> time: 0.00525/0.01500, runtime:       9.11 seconds
+>>> time: 0.00600/0.01500, runtime:      10.49 seconds
+>>> time: 0.00675/0.01500, runtime:      11.80 seconds
+>>> time: 0.00750/0.01500, runtime:      13.16 seconds
+>>> time: 0.00825/0.01500, runtime:      14.53 seconds
+>>> time: 0.00900/0.01500, runtime:      15.70 seconds
+>>> time: 0.00975/0.01500, runtime:      17.12 seconds
+>>> time: 0.01050/0.01500, runtime:      18.84 seconds
+>>> time: 0.01125/0.01500, runtime:      20.22 seconds
+>>> time: 0.01200/0.01500, runtime:      21.72 seconds
+>>> time: 0.01275/0.01500, runtime:      23.14 seconds
+>>> time: 0.01350/0.01500, runtime:      24.67 seconds
+>>> time: 0.01425/0.01500, runtime:      25.95 seconds
+>>> time: 0.01500/0.01500, runtime:      27.18 seconds
+>>> Normal Termination
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done
+Solving a complex-valued dynamical problem with tau=7.5E-04
+ Computation done

@@ -1,0 +1,129 @@
+>>> Read parameter file: /home/krypton/projects/TT-dyn/Code/0.2.0/example/MSH/MSH_Ohmic_example.json
+
+==================================================
+(1 ) jobname    : MSH_Ohmic_example
+(2 ) description: MSH model with 3 electronic states and 40 nuclear modes (expanded to 40 modes), V12=V23=100cm-1, V13=10cm-1, epsilon=(100cm-1, -100cm-1, 0), temp=300K=0.00095au
+(3 ) qmodes     : 40
+(4 ) nstates    : 3
+(5 ) ini_state  : [[1, 0], [0, 0], [0, 0]]
+(6 ) kT         : 0.00095
+(7 ) nsc        : 420
+(8 ) tau        : 100
+(9 ) mrk        : 20
+(10) occ        : 20
+(11) eelec      : [[0.0004556381992, 4.556381992e-05, 4.556381992e-06], [4.556381992e-05, -0.0004556381992, 4.556381992e-05], [4.556381992e-06, 4.556381992e-05, 0]]
+(12) bath       : Ohmic_GQME
+(13) Er         : [[0.0004556381992, 0.0], [0.0002278190996, 0.0003945942554], [0.0, 0.0]]
+(14) omega_c    : 2.0
+(15) omega_max  : 10.0
+==================================================
+
+>>> Initial states are noramlized to [1.+0.j 0.+0.j 0.+0.j]
+>>> Use <shift> as input
+>>> Preparing Hamiltonian
+>>> Use TT-KSL, mem. approx. 24.41406 GB
+>>> Start Normal Propagation
+>>> time: 0.00000/42000.00000, runtime:       0.11 seconds
+>>> time: 100.00000/42000.00000, runtime:     711.10 seconds
+>>> time: 200.00000/42000.00000, runtime:    1801.72 seconds
+>>> time: 300.00000/42000.00000, runtime:    2889.27 seconds
+>>> time: 400.00000/42000.00000, runtime:    3974.42 seconds
+>>> time: 500.00000/42000.00000, runtime:    5062.03 seconds
+>>> time: 600.00000/42000.00000, runtime:    6152.11 seconds
+>>> time: 700.00000/42000.00000, runtime:    7236.94 seconds
+>>> time: 800.00000/42000.00000, runtime:    8322.24 seconds
+>>> time: 900.00000/42000.00000, runtime:    9405.46 seconds
+>>> time: 1000.00000/42000.00000, runtime:   10495.55 seconds
+>>> time: 1100.00000/42000.00000, runtime:   11586.01 seconds
+>>> time: 1200.00000/42000.00000, runtime:   12680.75 seconds
+>>> time: 1300.00000/42000.00000, runtime:   13770.69 seconds
+>>> time: 1400.00000/42000.00000, runtime:   14857.88 seconds
+>>> time: 1500.00000/42000.00000, runtime:   15938.81 seconds
+>>> time: 1600.00000/42000.00000, runtime:   17017.71 seconds
+>>> time: 1700.00000/42000.00000, runtime:   18096.64 seconds
+>>> time: 1800.00000/42000.00000, runtime:   19172.48 seconds
+>>> time: 1900.00000/42000.00000, runtime:   20246.97 seconds
+>>> time: 2000.00000/42000.00000, runtime:   21326.97 seconds
+>>> time: 2100.00000/42000.00000, runtime:   22397.21 seconds
+>>> time: 2200.00000/42000.00000, runtime:   23466.03 seconds
+>>> time: 2300.00000/42000.00000, runtime:   24537.59 seconds
+>>> time: 2400.00000/42000.00000, runtime:   25603.49 seconds
+>>> time: 2500.00000/42000.00000, runtime:   26675.18 seconds
+>>> time: 2600.00000/42000.00000, runtime:   27736.80 seconds
+>>> time: 2700.00000/42000.00000, runtime:   28792.81 seconds
+>>> time: 2800.00000/42000.00000, runtime:   29843.71 seconds
+>>> time: 2900.00000/42000.00000, runtime:   30890.43 seconds
+>>> time: 3000.00000/42000.00000, runtime:   31938.94 seconds
+>>> time: 3100.00000/42000.00000, runtime:   32990.49 seconds
+>>> time: 3200.00000/42000.00000, runtime:   34037.30 seconds
+>>> time: 3300.00000/42000.00000, runtime:   35081.29 seconds
+>>> time: 3400.00000/42000.00000, runtime:   36127.91 seconds
+>>> time: 3500.00000/42000.00000, runtime:   37224.32 seconds
+>>> time: 3600.00000/42000.00000, runtime:   38301.79 seconds
+>>> time: 3700.00000/42000.00000, runtime:   39384.71 seconds
+>>> time: 3800.00000/42000.00000, runtime:   40487.93 seconds
+>>> time: 3900.00000/42000.00000, runtime:   41557.07 seconds
+>>> time: 4000.00000/42000.00000, runtime:   42629.67 seconds
+>>> time: 4100.00000/42000.00000, runtime:   43710.59 seconds
+>>> time: 4200.00000/42000.00000, runtime:   44813.21 seconds
+>>> time: 4300.00000/42000.00000, runtime:   45891.85 seconds
+>>> time: 4400.00000/42000.00000, runtime:   46972.69 seconds
+>>> time: 4500.00000/42000.00000, runtime:   48047.60 seconds
+>>> time: 4600.00000/42000.00000, runtime:   49107.48 seconds
+>>> time: 4700.00000/42000.00000, runtime:   50163.93 seconds
+>>> time: 4800.00000/42000.00000, runtime:   51216.58 seconds
+>>> time: 4900.00000/42000.00000, runtime:   52280.79 seconds
+>>> time: 5000.00000/42000.00000, runtime:   53364.22 seconds
+>>> time: 5100.00000/42000.00000, runtime:   54470.08 seconds
+>>> time: 5200.00000/42000.00000, runtime:   55501.97 seconds
+>>> time: 5300.00000/42000.00000, runtime:   56485.62 seconds
+>>> time: 5400.00000/42000.00000, runtime:   57471.16 seconds
+>>> time: 5500.00000/42000.00000, runtime:   58462.42 seconds
+>>> time: 5600.00000/42000.00000, runtime:   59461.10 seconds
+>>> time: 5700.00000/42000.00000, runtime:   60445.13 seconds
+>>> time: 5800.00000/42000.00000, runtime:   61453.35 seconds
+>>> time: 5900.00000/42000.00000, runtime:   62466.55 seconds
+>>> time: 6000.00000/42000.00000, runtime:   63487.18 seconds
+>>> time: 6100.00000/42000.00000, runtime:   64501.60 seconds
+>>> time: 6200.00000/42000.00000, runtime:   65518.68 seconds
+>>> time: 6300.00000/42000.00000, runtime:   66531.38 seconds
+>>> time: 6400.00000/42000.00000, runtime:   67622.01 seconds
+>>> time: 6500.00000/42000.00000, runtime:   68757.64 seconds
+>>> time: 6600.00000/42000.00000, runtime:   69619.89 seconds
+>>> time: 6700.00000/42000.00000, runtime:   70397.06 seconds
+>>> time: 6800.00000/42000.00000, runtime:   71314.61 seconds
+>>> time: 6900.00000/42000.00000, runtime:   72144.22 seconds
+>>> time: 7000.00000/42000.00000, runtime:   72923.04 seconds
+>>> time: 7100.00000/42000.00000, runtime:   73700.94 seconds
+>>> time: 7200.00000/42000.00000, runtime:   74486.88 seconds
+>>> time: 7300.00000/42000.00000, runtime:   75433.05 seconds
+>>> time: 7400.00000/42000.00000, runtime:   76504.51 seconds
+>>> time: 7500.00000/42000.00000, runtime:   77577.87 seconds
+>>> time: 7600.00000/42000.00000, runtime:   78648.00 seconds
+>>> time: 7700.00000/42000.00000, runtime:   79711.43 seconds
+>>> time: 7800.00000/42000.00000, runtime:   80775.50 seconds
+>>> time: 7900.00000/42000.00000, runtime:   81564.46 seconds
+>>> time: 8000.00000/42000.00000, runtime:   82343.29 seconds
+>>> time: 8100.00000/42000.00000, runtime:   83331.49 seconds
+>>> time: 8200.00000/42000.00000, runtime:   84366.92 seconds
+>>> time: 8300.00000/42000.00000, runtime:   85388.50 seconds
+>>> time: 8400.00000/42000.00000, runtime:   86362.80 seconds
+>>> time: 8500.00000/42000.00000, runtime:   87327.20 seconds
+>>> time: 8600.00000/42000.00000, runtime:   88293.91 seconds
+>>> time: 8700.00000/42000.00000, runtime:   89258.19 seconds
+>>> time: 8800.00000/42000.00000, runtime:   90226.48 seconds
+>>> time: 8900.00000/42000.00000, runtime:   91203.03 seconds
+>>> time: 9000.00000/42000.00000, runtime:   92174.02 seconds
+>>> time: 9100.00000/42000.00000, runtime:   93148.66 seconds
+>>> time: 9200.00000/42000.00000, runtime:   94124.87 seconds
+>>> time: 9300.00000/42000.00000, runtime:   95097.68 seconds
+>>> time: 9400.00000/42000.00000, runtime:   96080.08 seconds
+>>> time: 9500.00000/42000.00000, runtime:   97062.49 seconds
+>>> time: 9600.00000/42000.00000, runtime:   98046.27 seconds
+Traceback (most recent call last):
+  File "/home/krypton/projects/TT-dyn/Code/0.2.0/main_read.py", line 352, in <module>
+    y = tt.ksl.ksl(H, y, tau)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/krypton/.local/lib/python3.11/site-packages/tt/ksl/ksl.py", line 76, in ksl
+    dyn_tt.dyn_tt.ztt_ksl(
+KeyboardInterrupt

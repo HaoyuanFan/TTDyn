@@ -1,0 +1,26 @@
+{
+    "jobname":    "MSH_Ohmic_example",
+    "description":"MSH model with 3 electronic states and 40 nuclear modes (expanded to 40 modes), V12=V23=100cm-1, V13=10cm-1, epsilon=(100cm-1, -100cm-1, 0), temp=300K=0.00095au",
+
+    "qmodes":     40,
+    "nstates":    3,
+    "ini_state":  [[1, 0], [0, 0], [0, 0]],
+    "kT":         0.00095,
+    
+    "nsc":        420,
+    "tau":        100,
+    "mrk":        20,
+    "occ":        20,
+    
+    "eelec":      [[4.556381992e-4,  4.556381992e-5, 4.556381992e-6],
+                   [4.556381992e-5, -4.556381992e-4, 4.556381992e-5],
+                   [4.556381992e-6,  4.556381992e-5,              0]],
+
+    "bath":       "Ohmic_GQME",
+    "Er":         [[4.556381992e-4,            0.0],
+                   [2.278190996e-4, 3.945942554e-4],
+                   [           0.0,            0.0]],
+    "omega_c":    2.0,
+    "omega_max":  10.0
+
+}

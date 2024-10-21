@@ -1,0 +1,151 @@
+>>> Read parameter file: /home/krypton/projects/TT-dyn/Code/0.2.0/example/IBH/IBH_example.json
+
+==================================================
+(1 ) jobname    : IBH_example
+(2 ) description: MSH model with 3 electronic states and 40 nuclear modes (expanded to 40 modes), V12=V23=100cm-1, V13=10cm-1, epsilon=(100cm-1, -100cm-1, 0), temp=300K=0.00095au
+(3 ) qmodes     : 80
+(4 ) nstates    : 3
+(5 ) ini_state  : [[1, 0], [0, 0], [0, 0]]
+(6 ) kT         : 0.00095
+(7 ) nsc        : 42
+(8 ) tau        : 10
+(9 ) mrk        : 20
+(10) occ        : 20
+(11) eelec      : [[0.0004556381992, 0.0004556381992, 4.556381992e-05], [0.0004556381992, -0.0004556381992, 0.0004556381992], [4.556381992e-05, 0.0004556381992, 0]]
+(12) freq       : [2.8998227741465803e-06, 5.806905124757304e-06, 8.7285795068429e-06, 1.167232569273712e-05, 1.464584838892438e-05, 1.7657159767189628e-05, 2.071466883246692e-05, 2.3827279814411788e-05, 2.7004502128804317e-05, 3.0256574930673714e-05, 3.3594609904165255e-05, 3.7030756746534654e-05, 4.057839686249098e-05, 4.425237216890846e-05, 4.8069257726974877e-05, 5.204768931969343e-05, 5.620876028852937e-05, 6.057650623325116e-05, 6.517850199266347e-05, 7.004660328322412e-05, 7.521787639185428e-05, 8.073577476125482e-05, 8.665164323248779e-05, 9.302666229166121e-05, 9.993439087052371e-05, 0.00010746413500119154, 0.00011572547384798332, 0.0001248544359050992, 0.00013502207339164608, 0.00014644659715599444, 0.0001594109260119056, 0.00017428869622347534, 0.00019158390588859604, 0.0002119933325966849, 0.0002365086034663152, 0.0002665907873880324, 0.0003044857020826321, 0.00035383278146775265, 0.00042094493810725933, 0.0005178162380961788, 2.8998227741465803e-06, 5.806905124757304e-06, 8.7285795068429e-06, 1.167232569273712e-05, 1.464584838892438e-05, 1.7657159767189628e-05, 2.071466883246692e-05, 2.3827279814411788e-05, 2.7004502128804317e-05, 3.0256574930673714e-05, 3.3594609904165255e-05, 3.7030756746534654e-05, 4.057839686249098e-05, 4.425237216890846e-05, 4.8069257726974877e-05, 5.204768931969343e-05, 5.620876028852937e-05, 6.057650623325116e-05, 6.517850199266347e-05, 7.004660328322412e-05, 7.521787639185428e-05, 8.073577476125482e-05, 8.665164323248779e-05, 9.302666229166121e-05, 9.993439087052371e-05, 0.00010746413500119154, 0.00011572547384798332, 0.0001248544359050992, 0.00013502207339164608, 0.00014644659715599444, 0.0001594109260119056, 0.00017428869622347534, 0.00019158390588859604, 0.0002119933325966849, 0.0002365086034663152, 0.0002665907873880324, 0.0003044857020826321, 0.00035383278146775265, 0.00042094493810725933, 0.0005178162380961788]
+(13) shift      : [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [-1163.875122154537, -581.2100444171485, -386.66447190410014, -289.1481675829529, -230.44288701217602, -191.14238246616608, -162.9295458586593, -141.64569400175478, -124.9803299238162, -111.54704698795231, -100.4634849195824, -91.14130744309448, -83.173112947843, -76.26781164643742, -70.21185150509207, -64.844984082883, -60.04458323154139, -55.71519051446657, -51.781361680669725, -48.18265879131739, -44.870072745790246, -41.80342104187053, -38.94942391837965, -36.28026097405081, -33.772473680848215, -31.406120613625546, -29.16411981963273, -27.031731480102906, -24.99614693144814, -23.046159153095843, -21.17189624276002, -19.36460400827629, -17.616467154860622, -15.92046100764557, -14.270227535156245, -12.659970806019945, -11.084368042248617, -9.538493215598091, -8.017750731632226, -6.517817204603546, 1163.875122154537, 581.2100444171485, 386.66447190410014, 289.1481675829529, 230.44288701217602, 191.14238246616608, 162.9295458586593, 141.64569400175478, 124.9803299238162, 111.54704698795231, 100.4634849195824, 91.14130744309448, 83.173112947843, 76.26781164643742, 70.21185150509207, 64.844984082883, 60.04458323154139, 55.71519051446657, 51.781361680669725, 48.18265879131739, 44.870072745790246, 41.80342104187053, 38.94942391837965, 36.28026097405081, 33.772473680848215, 31.406120613625546, 29.16411981963273, 27.031731480102906, 24.99614693144814, 23.046159153095843, 21.17189624276002, 19.36460400827629, 17.616467154860622, 15.92046100764557, 14.270227535156245, 12.659970806019945, 11.084368042248617, 9.538493215598091, 8.017750731632226, 6.517817204603546], [1163.875122154537, 581.2100444171485, 386.66447190410014, 289.1481675829529, 230.44288701217602, 191.14238246616608, 162.9295458586593, 141.64569400175478, 124.9803299238162, 111.54704698795231, 100.4634849195824, 91.14130744309448, 83.173112947843, 76.26781164643742, 70.21185150509207, 64.844984082883, 60.04458323154139, 55.71519051446657, 51.781361680669725, 48.18265879131739, 44.870072745790246, 41.80342104187053, 38.94942391837965, 36.28026097405081, 33.772473680848215, 31.406120613625546, 29.16411981963273, 27.031731480102906, 24.99614693144814, 23.046159153095843, 21.17189624276002, 19.36460400827629, 17.616467154860622, 15.92046100764557, 14.270227535156245, 12.659970806019945, 11.084368042248617, 9.538493215598091, 8.017750731632226, 6.517817204603546, 1163.875122154537, 581.2100444171485, 386.66447190410014, 289.1481675829529, 230.44288701217602, 191.14238246616608, 162.9295458586593, 141.64569400175478, 124.9803299238162, 111.54704698795231, 100.4634849195824, 91.14130744309448, 83.173112947843, 76.26781164643742, 70.21185150509207, 64.844984082883, 60.04458323154139, 55.71519051446657, 51.781361680669725, 48.18265879131739, 44.870072745790246, 41.80342104187053, 38.94942391837965, 36.28026097405081, 33.772473680848215, 31.406120613625546, 29.16411981963273, 27.031731480102906, 24.99614693144814, 23.046159153095843, 21.17189624276002, 19.36460400827629, 17.616467154860622, 15.92046100764557, 14.270227535156245, 12.659970806019945, 11.084368042248617, 9.538493215598091, 8.017750731632226, 6.517817204603546]]
+==================================================
+
+>>> Initial states are noramlized to [1.+0.j 0.+0.j 0.+0.j]
+>>> Use <shift> as input
+>>> Preparing Hamiltonian
+>>> Use TT-KSL, mem. approx. 24.41406 GB
+>>> Start Normal Propagation
+>>> time: 0.00000/420.00000, runtime:       0.10 seconds
+>>> time: 10.00000/420.00000, runtime:       7.84 seconds
+>>> time: 20.00000/420.00000, runtime:      17.62 seconds
+>>> time: 30.00000/420.00000, runtime:      27.40 seconds
+>>> time: 40.00000/420.00000, runtime:      37.17 seconds
+>>> time: 50.00000/420.00000, runtime:      46.97 seconds
+>>> time: 60.00000/420.00000, runtime:      56.77 seconds
+>>> time: 70.00000/420.00000, runtime:      66.86 seconds
+>>> time: 80.00000/420.00000, runtime:      77.91 seconds
+>>> time: 90.00000/420.00000, runtime:      98.51 seconds
+>>> time: 100.00000/420.00000, runtime:     114.11 seconds
+>>> time: 110.00000/420.00000, runtime:     124.87 seconds
+>>> time: 120.00000/420.00000, runtime:     135.28 seconds
+>>> time: 130.00000/420.00000, runtime:     145.98 seconds
+>>> time: 140.00000/420.00000, runtime:     157.17 seconds
+>>> time: 150.00000/420.00000, runtime:     168.26 seconds
+>>> time: 160.00000/420.00000, runtime:     179.07 seconds
+>>> time: 170.00000/420.00000, runtime:     189.70 seconds
+>>> time: 180.00000/420.00000, runtime:     200.06 seconds
+>>> time: 190.00000/420.00000, runtime:     209.71 seconds
+>>> time: 200.00000/420.00000, runtime:     219.34 seconds
+>>> time: 210.00000/420.00000, runtime:     228.96 seconds
+>>> time: 220.00000/420.00000, runtime:     238.57 seconds
+>>> time: 230.00000/420.00000, runtime:     248.20 seconds
+>>> time: 240.00000/420.00000, runtime:     257.82 seconds
+>>> time: 250.00000/420.00000, runtime:     267.44 seconds
+>>> time: 260.00000/420.00000, runtime:     277.05 seconds
+>>> time: 270.00000/420.00000, runtime:     286.68 seconds
+>>> time: 280.00000/420.00000, runtime:     296.29 seconds
+>>> time: 290.00000/420.00000, runtime:     305.92 seconds
+>>> time: 300.00000/420.00000, runtime:     315.54 seconds
+>>> time: 310.00000/420.00000, runtime:     325.17 seconds
+>>> time: 320.00000/420.00000, runtime:     334.82 seconds
+>>> time: 330.00000/420.00000, runtime:     344.44 seconds
+>>> time: 340.00000/420.00000, runtime:     354.06 seconds
+>>> time: 350.00000/420.00000, runtime:     363.74 seconds
+>>> time: 360.00000/420.00000, runtime:     373.36 seconds
+>>> time: 370.00000/420.00000, runtime:     382.98 seconds
+>>> time: 380.00000/420.00000, runtime:     392.61 seconds
+>>> time: 390.00000/420.00000, runtime:     402.24 seconds
+>>> time: 400.00000/420.00000, runtime:     411.88 seconds
+>>> time: 410.00000/420.00000, runtime:     421.53 seconds
+>>> time: 420.00000/420.00000, runtime:     431.15 seconds
+>>> Normal Termination
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done
+Solving a complex-valued dynamical problem with tau=10
+ Computation done

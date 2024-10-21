@@ -1,0 +1,28 @@
+{
+    
+    "Version": "TT-TFD for MSH",
+    "description": "Spin-boson model #4, file created on 2024/05/11",
+
+    "jobname": "example_model4_normal",
+
+    "nstates": 2,
+    "qmodes": 60,
+    "beta": 5.0,
+    "ini_state": [[1,0], [0,0]],
+
+    "occ": 10,
+    "nsc": 20,
+    "tau": 7.5e-4,
+    "mrk": 10,
+
+    "mode": "normal",
+
+    "eelec": [[ 1,  1],
+              [ 1, -1]],
+
+    "bath": "Ohmic_GQME",
+    "eta": 0.4,
+    "omega_c": 2.0,
+    "omega_max": 10.0
+    
+}
