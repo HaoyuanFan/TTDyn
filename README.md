@@ -40,19 +40,18 @@ The input file is required as json file, with keywords and parameters formed one
 }
 ```
 
-Here, 
-`jobname` will be used for output file name as `<jobname>.csv`; 
-`description` is not a must but typcially needed for your job and model; 
-`qmodes` is number of degrees of freedom (DOF) for all nuclear modes, which should include extended space, equal to N*(F-1) for MSH model;
-`nstates` is number of electronic states, equal to F;
-`ini_state` is for initial electronic state index or wavepacket components, when apply index, it should be integar with 0, ..., (F-1), when apply wavepacket components, it should be a 2-layer list, first layer should be the expansion coefficent for each state, and second layer for real and imaginary part of the complex coefficients;
-`kT` is temperature multiply Boltzmann constant (in au);
-`nsc` is number of dynamical steps, should be integar;
-`tau` is time step length, can be float or integar;
-`mrk` is the max TT rank, should be integar;
-`occ` is the basis number for occupation number representation, should be integar;
-`eelec` is the full electronic energy matrix, including vertical energy and coupling (in au);
-`bath` is the spectral density shape combined with discretization technique, now supporting Ohmic, Ohmic_GQME, remove this keyword or let it be "None" for manual discrete bath;
-`Er` is actually shift matrix rather than reorganization energy, the default nuclear state is always at all-zero, disabled for `"bath" = "None"`.
+- `jobname` will be used for output file name as `<jobname>.csv`.
+- `description` is not a must but typcially needed for your job and model.
+- `qmodes` is number of degrees of freedom (DOF) for all nuclear modes, which should include extended space, equal to N*(F-1) for MSH model.
+- `nstates` is number of electronic states, equal to F.
+- `ini_state` is for initial electronic state index or wavepacket components. When applying index, it should be integar with 0, ..., (F-1); when applying wavepacket components, it should be a 2-layer list, first layer should be the expansion coefficent for each state, and second layer for real and imaginary part of the complex coefficients.
+- `kT` is temperature multiply Boltzmann constant (in au).
+- `nsc` is number of dynamical steps, should be integar.
+- `tau` is time step length, can be float or integar.
+- `mrk` is the max TT rank, should be integar.
+- `occ` is the basis number for occupation number representation, should be integar.
+- `eelec` is the full electronic energy matrix, including vertical energy and coupling (in au).
+- `bath` is the spectral density shape combined with discretization technique, now supporting Ohmic, Ohmic_GQME, remove this keyword or let it be "None" for manual discrete bath.
+- `Er` is actually shift matrix rather than reorganization energy, the default nuclear state is always at all-zero, disabled for `"bath" = "None"`.
 
 
