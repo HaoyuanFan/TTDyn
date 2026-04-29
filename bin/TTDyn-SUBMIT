@@ -1,0 +1,4 @@
+#!/bin/bash
+
+#ulimit -n 102400
+python -u /gpfsnyu/xspace/sungroup/software/TTDyn/0.2.2/scripts/ttdyn_submit.py $*

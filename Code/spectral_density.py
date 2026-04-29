@@ -9,7 +9,7 @@ def Ohmic(N, eta, omega_c, hbar=1):
     w, c0, c1 = [], [], []
     for i in range(1, N+1):
         wj = omega_c * log(N / (N - i + 0.5))
-        cj = sqrt(hbar * eta * omega_c * wj / N)
+        cj = sqrt(hbar * eta * omega_c / N) * wj
         w.append(wj)
         c0.append(cj)
         c1.append(-cj)
@@ -50,9 +50,9 @@ def Ohmic_GQME_MSH(N, nstates, Er, omega_c, omega_max):
     for j in range(1, N+1):
         wj = -omega_c * log(1 - j * w0c)
         w.append(wj)
-    coef = (1 - np.exp(-omega_max / omega_c))
+    #coef = (1 - np.exp(-omega_max / omega_c))
     for i in range(nstates):
         for a in range(nstates-1):
             for k in range(N):
-                shifts[i].append(Er[i][a] * np.sqrt(2 * coef / N) / w[k])
+                shifts[i].append(Er[i][a] * np.sqrt(2 / N) / w[k])
     return (nstates-1)*w, shifts

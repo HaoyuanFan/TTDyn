@@ -46,6 +46,34 @@ def tt_electronic_vectors(nstates:int,
     return tt_vec_e
 
 
+# generate electronic operators: |i><j| for full TFD
+# return a np.ndarray with shape of (nstates, nstates)
+# the element with index [i,j] is a tt.matrix of operator |i><j|
+def tt_electronic_operators_fullTFD(nstates:int, 
+                                    dtype=np.complex128) -> np.ndarray:
+    tt_mat_e = np.zeros((nstates, nstates), dtype=object)
+    for i in range(nstates):
+        for j in range(nstates):
+            tmp = np.zeros((nstates, nstates), dtype=dtype)
+            tmp[i, j] = 1
+            tt_mat_e[i, j] = tt.kron(tt.matrix(tmp), tt.eye(nstates, 1))
+    return tt_mat_e
+
+# generate basic electronic states: |i> for full TFD
+# return a np.ndarray with shape of (nstates)
+# the element with index [i] is a tt.vector of state |i>
+def tt_electronic_vectors_fullTFD(nstates:int, 
+                                  dtype=np.complex128) -> np.ndarray:
+    tt_vec_1 = np.zeros((nstates), dtype=object)
+    tt_vec_1[0] = 1
+    tt_vec_1 = tt.vector(tt_vec_1)
+    tt_vec_e = np.zeros((nstates), dtype=object)
+    for i in range(nstates):
+        tmp = np.zeros((nstates), dtype=dtype)
+        tmp[i] = 1
+        tt_vec_e[i] = tt.kron(tt.vector(tmp), tt_vec_1)
+    return tt_vec_e
+
 """
     occupation number representation
 """
@@ -368,7 +396,92 @@ def tt_MSH_Condon_Bogoliubov(nstates:int, qmodes:int,
     return H
     
     
+def tt_MSH_Condon_Bogoliubov_fullTFD(nstates:int, qmodes:int,
+                                     He:np.ndarray, 
+                                     omega:np.ndarray, 
+                                     gik:np.ndarray,
+                                     occ:list,
+                                     beta:float,
+                                     hbar:float=1.0,
+                                     eps:float=1e-100,
+                                     dtype=np.complex128) -> tt.matrix:
+    # check
+    assert He.shape == (nstates, nstates)
+    assert len(omega) == qmodes
+    assert gik.shape == (nstates, qmodes)
+    assert len(occ) == qmodes
+    
+    # beta and theta_k
+    thetak=np.zeros((qmodes))                               # temperature-dependent mixing parameter in TFD
+    sinhthetak=np.zeros((qmodes))                           # sinh(theta)
+    coshthetak=np.zeros((qmodes))                           # cosh(theta)
+    for i in range(qmodes):
+        thetak[i] = np.arctanh(np.exp(-beta*omega[i]/2))    # theta, defined for harmonic models
+        sinhthetak[i] = np.sinh(thetak[i])                  # sinh(theta)
+        coshthetak[i] = np.cosh(thetak[i])                  # cosh(theta)
+    
+    # electronic energy operator with fictious part H_tilde as 0
+    tt_He = tt.matrix(He)
+    tt_He = tt.kron(tt_He, tt.eye(nstates, 1))
+    tt_He = tt.kron(tt_He, tt.eye(occ+occ))
 
+    # Construct number operator as TT
+    tt_numoc = tt.eye(occ) * 0.0
+    for k in range(qmodes):
+        tmp = tt.eye(occ[:k])
+        tmp = tt.kron(tmp, (hbar*omega[k]) * tt_single_number_operator(occ[k], dtype=dtype))
+        tmp = tt.kron(tmp, tt.eye(occ[k+1:]))
+        tt_numoc = tt_numoc + tmp
+        tt_numoc = tt_numoc.round(eps)
+    tt_numoc_real = tt.kron(tt.eye(nstates, 2), tt_numoc)
+    tt_numoc_real = tt.kron(tt_numoc_real, tt.eye(occ))
+    tt_numoc_fict = tt.kron(tt.eye(nstates, 2), tt.eye(occ))
+    tt_numoc_fict = tt.kron(tt_numoc_fict, tt_numoc)
+
+    # electronic operator
+    tt_mat_es = tt_electronic_operators(nstates, dtype)
+    # displacement operator x = a^+ + a^
+    tt_xs = np.zeros((qmodes), dtype=object)
+    for k in range(qmodes):
+        tmp = tt_single_ladder_operator(occ[k], dtype)
+        tt_xs[k] = (tmp[0] + tmp[1]).round(eps)
+
+    H = tt_He + tt_numoc_real - tt_numoc_fict
+    H.round(eps)
+    # energy of bath displacement part (real space)
+    tt_energy = tt.kron(tt.eye(nstates, 2), tt.eye(occ+occ)) * 0.0
+    for i in range(nstates):
+        tmp_energy = tt.eye(occ) * 0.0
+        for k in range(qmodes):
+            tmp = tt.eye(occ[:k])
+            tmp = tt.kron(tmp, (gik[i, k] * coshthetak[k]) * tt_xs[k])
+            tmp = tt.kron(tmp, tt.eye(occ[k+1:]))
+            tmp_energy = tmp_energy + tmp
+            tmp_energy = tmp_energy.round(eps)
+        tmp_energy = tt.kron(tt.kron(tt_mat_es[i, i], tt.eye(nstates, 1)), tmp_energy)
+        tmp_energy = tt.kron(tmp_energy, tt.eye(occ))
+        tt_energy = tt_energy + tmp_energy
+        tt_energy = tt_energy.round(eps)
+    H = H + tt_energy
+    H = H.round(eps)
+    # energy of bath displacement part (fictional space)
+    tt_energy = tt.kron(tt.eye(nstates, 2), tt.eye(occ+occ)) * 0.0
+    for i in range(nstates):
+        tmp_energy = tt.eye(occ) * 0.0
+        for k in range(qmodes):
+            tmp = tt.eye(occ[:k])
+            tmp = tt.kron(tmp, (gik[i, k] * sinhthetak[k]) * tt_xs[k])
+            tmp = tt.kron(tmp, tt.eye(occ[k+1:]))
+            tmp_energy = tmp_energy + tmp
+            tmp_energy = tmp_energy.round(eps)
+        tmp_energy = tt.kron(tt.eye(occ), tmp_energy)
+        tmp_energy = tt.kron(tt.kron(tt_mat_es[i, i], tt.eye(nstates, 1)), tmp_energy)
+        tt_energy = tt_energy + tmp_energy
+        tt_energy = tt_energy.round(eps)
+    H = H + tt_energy
+    H = H.round(eps)
+    # return Hamiltonian
+    return H
     
     
 
