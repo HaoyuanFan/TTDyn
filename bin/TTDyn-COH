@@ -1,4 +1,4 @@
 #!/bin/bash
 
 #ulimit -n 102400
-python -u /gpfsnyu/xspace/sungroup/software/TTDyn/0.2.2/scripts/ttdyn_generate_coherence_dynamics.py $*
+python -u /gpfsnyu/xspace/sungroup/software/TTDyn/unstable/scripts/ttdyn_generate_coherence_dynamics.py $*

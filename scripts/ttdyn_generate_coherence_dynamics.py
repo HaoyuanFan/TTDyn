@@ -18,6 +18,7 @@ parser.add_argument('-j', '--jobname', help='jobname, default is DEFAULT', type=
 parser.add_argument('-st', '--style', help='specify the style of RDM files, QCDyn/TTDyn, default is TTDyn', type=str, default='TTDyn')
 parser.add_argument('-o', '--output', help='specify what kind of files to output, RDM/U/F/dotF, default is RDM. Multiple outputs are allowed, please seperate with \"/\".', type=str, default='RDM')
 parser.add_argument('-n', '--nstates', help='number of electronic states, int, default is 2', type=int, default=2)
+parser.add_argument('-skip_state', '--skip_state', help='skip specific states, typically an all-zero state, default is -1', type=int, default=-1)
 parser.add_argument('input_file', nargs='*', help='input the names of RDM files (*.csv)')
 args = parser.parse_args()
 
@@ -97,6 +98,15 @@ if __name__ == "__main__":
     output = (args.output).split("/")
     nstates = args.nstates
     RDM_files = args.input_file
+    skip_state = args.skip_state
+    
+    original_states = []
+    current_states  = []
+    for i in range(nstates):
+        if i != skip_state:
+            original_states.append(i)
+            current_states.append(len(current_states))
+    f = len(current_states)
 
     assert len(RDM_files) == nstates**2
 
@@ -117,15 +127,17 @@ if __name__ == "__main__":
 
     if "RDM" in output:
         label = lambda i,j,cpx: FILE_STYLE[file_style]["function"](i, j, FILE_STYLE[file_style]["complex"][cpx])
-        for u in range(nstates):
-            for v in range(nstates):
+        for iu in range(f):
+            for iv in range(f):
                 df = pd.DataFrame()
                 df["time"] = t0
-                for j in range(nstates):
-                    for k in range(nstates):
-                        df[label(j, k, "real")] = Ut[:, j*nstates+k, u*nstates+v].real
-                        df[label(j, k, "imag")] = Ut[:, j*nstates+k, u*nstates+v].imag
-                savePath = f"{jobname}_{u}{v}.csv"
+                for ij in range(f):
+                    for ik in range(f):
+                        new_j, new_k, new_u, new_v = current_states[ij], current_states[ik], current_states[iu], current_states[iv]
+                        j, k, u, v = original_states[ij], original_states[ik], original_states[iu], original_states[iv]
+                        df[label(new_j, new_k, "real")] = Ut[:, j*nstates+k, u*nstates+v].real
+                        df[label(new_j, new_k, "imag")] = Ut[:, j*nstates+k, u*nstates+v].imag
+                savePath = f"{jobname}_{new_u}{new_v}.csv"
                 df.to_csv(savePath, index=False, float_format="%.20f")
                 print(f">>> Save RDM({u}, {v}) dynamics to file \"{os.path.abspath(savePath)}\"")
 
@@ -134,13 +146,15 @@ if __name__ == "__main__":
         label = lambda j, k, u, v, cpx: FILE_STYLE_2[file_style]["function"](name, j, k, u, v, FILE_STYLE_2[file_style]["complex"][cpx])
         df = pd.DataFrame()
         df["time"] = t0
-        for j in range(nstates):
-            for k in range(nstates):
+        for ij in range(f):
+            for ik in range(f):
                 df = df.copy()
-                for u in range(nstates):
-                    for v in range(nstates):
-                        df[label(j, k, u, v, "real")] = Ut[:, j*nstates+k, u*nstates+v].real
-                        df[label(j, k, u, v, "imag")] = Ut[:, j*nstates+k, u*nstates+v].imag
+                for iu in range(f):
+                    for iv in range(f):
+                        new_j, new_k, new_u, new_v = current_states[ij], current_states[ik], current_states[iu], current_states[iv]
+                        j, k, u, v = original_states[ij], original_states[ik], original_states[iu], original_states[iv]
+                        df[label(new_j, new_k, new_u, new_v, "real")] = Ut[:, j*nstates+k, u*nstates+v].real
+                        df[label(new_j, new_k, new_u, new_v, "imag")] = Ut[:, j*nstates+k, u*nstates+v].imag
         savePath = f"{jobname}_U.csv"
         df.to_csv(savePath, index=False, float_format="%.20f")
         print(f">>> Save dynamical map to file \"{os.path.abspath(savePath)}\"")
@@ -153,13 +167,15 @@ if __name__ == "__main__":
         label = lambda j, k, u, v, cpx: FILE_STYLE_2[file_style]["function"](name, j, k, u, v, FILE_STYLE_2[file_style]["complex"][cpx])
         df = pd.DataFrame()
         df["time"] = t0
-        for j in range(nstates):
-            for k in range(nstates):
+        for ij in range(f):
+            for ik in range(f):
                 df = df.copy()
-                for u in range(nstates):
-                    for v in range(nstates):
-                        df[label(j, k, u, v, "real")] = F[:, j*nstates+k, u*nstates+v].real
-                        df[label(j, k, u, v, "imag")] = F[:, j*nstates+k, u*nstates+v].imag
+                for iu in range(f):
+                    for iv in range(f):
+                        new_j, new_k, new_u, new_v = current_states[ij], current_states[ik], current_states[iu], current_states[iv]
+                        j, k, u, v = original_states[ij], original_states[ik], original_states[iu], original_states[iv]
+                        df[label(new_j, new_k, new_u, new_v, "real")] = F[:, j*nstates+k, u*nstates+v].real
+                        df[label(new_j, new_k, new_u, new_v, "imag")] = F[:, j*nstates+k, u*nstates+v].imag
         savePath = f"{jobname}_F.csv"
         df.to_csv(savePath, index=False, float_format="%.20f")
         print(f">>> Save PFI F_jkuv(t) to file \"{os.path.abspath(savePath)}\"")
@@ -178,13 +194,15 @@ if __name__ == "__main__":
         label = lambda j, k, u, v, cpx: FILE_STYLE_2[file_style]["function"](name, j, k, u, v, FILE_STYLE_2[file_style]["complex"][cpx])
         df = pd.DataFrame()
         df["time"] = t0
-        for j in range(nstates):
-            for k in range(nstates):
+        for ij in range(f):
+            for ik in range(f):
                 df = df.copy()
-                for u in range(nstates):
-                    for v in range(nstates):
-                        df[label(j, k, u, v, "real")] = dotF[:, j*nstates+k, u*nstates+v].real
-                        df[label(j, k, u, v, "imag")] = dotF[:, j*nstates+k, u*nstates+v].imag
+                for iu in range(f):
+                    for iv in range(f):
+                        new_j, new_k, new_u, new_v = current_states[ij], current_states[ik], current_states[iu], current_states[iv]
+                        j, k, u, v = original_states[ij], original_states[ik], original_states[iu], original_states[iv]
+                        df[label(new_j, new_k, new_u, new_v, "real")] = dotF[:, j*nstates+k, u*nstates+v].real
+                        df[label(new_j, new_k, new_u, new_v, "imag")] = dotF[:, j*nstates+k, u*nstates+v].imag
         savePath = f"{jobname}_dotF.csv"
         df.to_csv(savePath, index=False, float_format="%.20f")
         print(f">>> Save PFI dotF_jkuv(t) to file \"{os.path.abspath(savePath)}\"")
